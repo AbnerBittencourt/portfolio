@@ -165,3 +165,8 @@ export const contact = {
     ".",
   ] satisfies (string | Link)[],
 };
+
+export const notFound = {
+  message: "This page doesn't exist.",
+  link: "Back to the home page",
+};

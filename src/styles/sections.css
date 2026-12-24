@@ -163,3 +163,44 @@
   line-height: 1.35;
   letter-spacing: -0.015em;
 }
+
+.not-found {
+  display: grid;
+  align-content: center;
+  gap: 48px;
+  min-height: 100svh;
+  padding-block: 48px;
+}
+
+@media (min-width: 960px) {
+  .not-found {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: center;
+  }
+}
+
+.not-found h1 {
+  max-width: 12ch;
+  font-size: clamp(2.5rem, 1.3rem + 4vw, 4.6rem);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.028em;
+}
+
+.not-found p {
+  margin-top: 28px;
+  font-size: clamp(1.1rem, 1rem + 0.35vw, 1.3rem);
+}
+
+.not-found p a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.not-found-ring {
+  position: relative;
+  width: min(100%, 420px);
+  aspect-ratio: 1;
+  margin-inline: auto;
+}

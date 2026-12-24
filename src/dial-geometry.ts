@@ -1,3 +1,5 @@
+export const ARC_PATH = "M-29.28 -65.78 A72 72 0 0 1 29.28 -65.78";
+
 export interface Tick {
   x1: number;
   y1: number;

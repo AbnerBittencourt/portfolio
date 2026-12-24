@@ -1,9 +1,8 @@
 import { areas } from "../content";
-import { buildTicks } from "../dial-geometry";
+import { ARC_PATH } from "../dial-geometry";
 import { useDial } from "../use-dial";
+import { DialTrack } from "./DialTrack";
 import { useEnhanced } from "../use-enhanced";
-
-const ticks = buildTicks();
 
 export function Dial() {
   const enhanced = useEnhanced();
@@ -14,19 +13,7 @@ export function Dial() {
   return (
     <div className="dial">
       <div className="dial-face" ref={faceRef} {...faceHandlers}>
-        <svg className="dial-track" viewBox="-100 -100 200 200" aria-hidden="true" focusable="false">
-          <circle className="dial-orbit" r="72" />
-          {ticks.map((tick) => (
-            <line
-              key={`${tick.x1}:${tick.y1}`}
-              className={tick.major ? "dial-tick dial-tick-major" : "dial-tick"}
-              x1={tick.x1}
-              y1={tick.y1}
-              x2={tick.x2}
-              y2={tick.y2}
-            />
-          ))}
-        </svg>
+        <DialTrack />
         <svg
           className="dial-rotor"
           ref={rotorRef}
@@ -34,7 +21,7 @@ export function Dial() {
           aria-hidden="true"
           focusable="false"
         >
-          <path className="dial-arc" d="M-29.28 -65.78 A72 72 0 0 1 29.28 -65.78" />
+          <path className="dial-arc" d={ARC_PATH} />
         </svg>
         <div className="dial-surface" data-dial-grip="ring" aria-hidden="true" />
         <div className="dial-hub" aria-hidden="true" />
