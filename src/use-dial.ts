@@ -25,6 +25,7 @@ interface Drag {
   centerY: number;
   offset: number;
   moved: boolean;
+  interrupted: boolean;
   samples: AngleSample[];
 }
 
@@ -38,6 +39,7 @@ export function useDial(stopCount: number) {
   const frameRef = useRef(0);
   const dragRef = useRef<Drag | null>(null);
   const suppressClickRef = useRef(false);
+  const runningRef = useRef(false);
 
   useEffect(() => () => cancelAnimationFrame(frameRef.current), []);
 
@@ -52,15 +54,17 @@ export function useDial(stopCount: number) {
     setActive(index);
   }
 
-  function settle(target: number, velocity: number, bouncy: boolean) {
+  function settle(target: number, velocity: number, bouncy: boolean, instant = false) {
     cancelAnimationFrame(frameRef.current);
-    if (prefersReducedMotion()) {
+    runningRef.current = false;
+    if (instant || prefersReducedMotion()) {
       angleRef.current = target;
       velocityRef.current = 0;
       render();
       return;
     }
     velocityRef.current = velocity;
+    runningRef.current = true;
     let last = performance.now();
     const step = (now: number) => {
       const seconds = Math.min(MAX_FRAME_SECONDS, (now - last) / 1000);
@@ -74,18 +78,26 @@ export function useDial(stopCount: number) {
       angleRef.current = next.angle;
       velocityRef.current = next.velocity;
       render();
-      if (!next.settled) frameRef.current = requestAnimationFrame(step);
+      if (next.settled) runningRef.current = false;
+      else frameRef.current = requestAnimationFrame(step);
     };
     frameRef.current = requestAnimationFrame(step);
   }
 
-  function goTo(index: number, focus: boolean) {
+  function goTo(index: number, focus: boolean, instant = false) {
     choose(index);
-    settle(stopAngleNear(index, stopCount, angleRef.current), velocityRef.current, false);
+    settle(stopAngleNear(index, stopCount, angleRef.current), velocityRef.current, false, instant);
     if (focus) {
       const tabs = faceRef.current?.querySelectorAll<HTMLElement>('[role="tab"]');
       tabs?.[index]?.focus({ preventScroll: true });
     }
+  }
+
+  function suppressClick() {
+    suppressClickRef.current = true;
+    setTimeout(() => {
+      suppressClickRef.current = false;
+    }, 0);
   }
 
   function onStopClick(index: number, event: MouseEvent) {
@@ -111,7 +123,7 @@ export function useDial(stopCount: number) {
     }
     if (next < 0) return;
     event.preventDefault();
-    goTo(next, true);
+    goTo(next, true, true);
   }
 
   function onPointerDown(event: PointerEvent<HTMLDivElement>) {
@@ -121,7 +133,9 @@ export function useDial(stopCount: number) {
     const box = face.getBoundingClientRect();
     const centerX = box.left + box.width / 2;
     const centerY = box.top + box.height / 2;
+    const interrupted = runningRef.current;
     cancelAnimationFrame(frameRef.current);
+    runningRef.current = false;
     velocityRef.current = 0;
     suppressClickRef.current = false;
     dragRef.current = {
@@ -132,6 +146,7 @@ export function useDial(stopCount: number) {
       centerY,
       offset: angleRef.current - pointerAngle(event.clientX - centerX, event.clientY - centerY),
       moved: false,
+      interrupted,
       samples: [{ time: event.timeStamp, angle: angleRef.current }],
     };
     face.setAttribute("data-dragging", "");
@@ -165,21 +180,24 @@ export function useDial(stopCount: number) {
     dragRef.current = null;
     event.currentTarget.removeAttribute("data-dragging");
     if (!drag.moved) {
-      const onRing =
+      const tappedRing =
+        !drag.interrupted &&
         event.type === "pointerup" &&
         event.target instanceof Element &&
         event.target.closest("[data-dial-grip='ring']");
-      if (onRing) {
+      if (tappedRing) {
         const x = event.clientX - drag.centerX;
         const y = event.clientY - drag.centerY;
         goTo(nearestStop(pointerAngle(x, y), stopCount), false);
+      } else if (drag.interrupted || event.type === "pointercancel") {
+        suppressClick();
+        const stop = nearestStop(angleRef.current, stopCount);
+        choose(stop);
+        settle(stopAngleNear(stop, stopCount, angleRef.current), 0, false);
       }
       return;
     }
-    suppressClickRef.current = true;
-    setTimeout(() => {
-      suppressClickRef.current = false;
-    }, 0);
+    suppressClick();
     const velocity = releaseVelocity(drag.samples);
     const target = releaseTarget(angleRef.current, velocity, stopCount);
     choose(target.stop);
