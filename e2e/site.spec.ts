@@ -107,7 +107,7 @@ test.describe("without JavaScript", () => {
     const body = page.locator("body");
     await expect(body).toContainText("Event-driven services on AWS");
     await expect(body).toContainText("Languages: TypeScript, Python, Java, SQL");
-    await expect(body).toContainText("Freelance work for Revelo.");
+    await expect(body).toContainText("Revelo (Contractor)");
     await expect(body).toContainText("Moved legacy Vue.js components");
     await expect(body).toContainText("I'm open to remote roles.");
   });

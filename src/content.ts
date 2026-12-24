@@ -93,7 +93,7 @@ export const experience = {
       company: "Medprev",
       role: "Software Engineer",
       dates: "Sep 2023 – Present",
-      place: "Remote",
+      place: "Curitiba - PR - Remote",
       summary:
         "Healthcare marketplace where patients book and pay for appointments and exams. I build features end to end, with NestJS and PostgreSQL on the back end and Vue.js on the front end.",
       highlights: [
@@ -104,17 +104,17 @@ export const experience = {
       ],
     },
     {
-      company: "Freelance",
+      company: "Revelo (Contractor)",
       role: "LLM Evaluation and AI Code Review",
       dates: "Nov 2025 – Present",
       summary:
-        "Freelance work for Revelo. I review AI-generated code for correctness and check security findings against the source code.",
+        "I review AI-generated code for correctness and check security findings against the source code.",
     },
     {
       company: "VR Software",
       role: "Full Stack Developer",
       dates: "Feb 2023 – Aug 2023",
-      place: "Remote",
+      place: "Limeira - SP - Remote",
       summary:
         "Management software for supermarket chains. I built the front end of a new platform in Angular and made search faster in a NestJS service. I also raised test coverage by about 40% on one of its critical paths.",
     },
@@ -122,7 +122,7 @@ export const experience = {
       company: "Tivic",
       role: "Software Developer",
       dates: "Oct 2021 – Feb 2023",
-      place: "Vitória da Conquista, Brazil",
+      place: "Vitória da Conquista - BA - Hybrid",
       summary:
         "Urban mobility platform used daily by operators in five Brazilian states. I worked on the Java back end and the Angular front end, and improved route-execution performance by 20–25%. Promoted from junior to mid-level after 9 months.",
     },
@@ -152,7 +152,7 @@ export const about = {
   paragraphs: [
     "I started in 2021 as an intern, writing Node.js APIs and automations, while I finished my degree in Computer Engineering. Much of my work since then has been making existing systems better: refactoring old modules, speeding up queries and replacing duplicated code with shared components.",
     "At Medprev I follow a feature from the data model to production. Most of that work is in TypeScript, with Python for data pipelines and AWS for event-driven services. When something breaks, I look for the root cause before I change the code.",
-    "I use AI coding agents every day, and I review AI-generated code as freelance work. In both, I rely on types, tests and code review to keep the quality high.",
+    "I use AI coding agents every day, and I review AI-generated code as a contractor. In both, I rely on types, tests and code review to keep the quality high.",
   ],
 };
 
