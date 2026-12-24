@@ -1,16 +1,10 @@
 .dial {
-  --ring: min(100%, 560px);
+  --ring: min(100%, 35rem, max(12rem, 100svh - 6rem));
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 28px;
   min-width: 0;
   container-type: inline-size;
-}
-
-@media (min-width: 960px) {
-  .dial {
-    --ring: clamp(480px, min(100%, 100svh - 200px), 560px);
-  }
 }
 
 .dial-face {
@@ -106,11 +100,11 @@
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  padding: 0 16px;
+  padding: 0 min(1rem, 4cqi);
   border: 1px solid var(--line-strong);
   border-radius: 999px;
   background: var(--bg);
-  font-size: 15px;
+  font-size: min(0.9375rem, 6cqi);
   font-weight: 540;
   text-decoration: none;
   white-space: nowrap;
@@ -127,6 +121,7 @@
 }
 
 .dial-stop a:focus-visible {
+  outline-color: var(--fg);
   outline-offset: 4px;
   border-radius: 999px;
 }
@@ -182,7 +177,7 @@
 @media (scripting: enabled) {
   .dial-surface {
     cursor: grab;
-    touch-action: none;
+    touch-action: pan-y;
   }
 
   .dial-face[data-dragging] .dial-surface {
@@ -190,7 +185,7 @@
   }
 
   .dial-stop a {
-    touch-action: none;
+    touch-action: pan-y;
   }
 
   .dial-areas {
@@ -212,8 +207,8 @@
   }
 }
 
-@container (min-width: 480px) {
-  @media (scripting: enabled) {
+@container (min-width: 30rem) {
+  @media (scripting: enabled) and (min-height: 36rem) {
     .dial-areas {
       grid-area: 1 / 1;
       justify-self: center;
