@@ -35,9 +35,9 @@ const email = "mailto:abnerrocha00@gmail.com";
 const linkedin = "https://www.linkedin.com/in/abner-bittencourt/";
 
 export const sections = {
+  about: { id: "about", title: "About" },
   experience: { id: "experience", title: "Experience" },
   openSource: { id: "open-source", title: "Open source" },
-  about: { id: "about", title: "About" },
   contact: { id: "contact", title: "Contact" },
 } satisfies Record<string, Section>;
 
@@ -61,20 +61,20 @@ export const areas = {
       id: "interface",
       name: "Interface",
       summary: "The screens customers and internal teams use every day.",
-      tools: "Vue.js, React, Angular",
+      tools: "Vue.js, React",
     },
     {
       id: "api",
       name: "API",
       summary:
-        "The services behind those screens, and integrations with other systems.",
-      tools: "Node.js, NestJS, REST APIs",
+        "The services behind those screens: REST APIs, background jobs, webhooks and integrations with other systems.",
+      tools: "Node.js, NestJS, Express, TypeORM, microservices",
     },
     {
       id: "data",
       name: "Data",
-      summary: "Data models, and queries that stay fast.",
-      tools: "PostgreSQL, SQL",
+      summary: "Data models, queries that stay fast, and ETL pipelines in Python.",
+      tools: "PostgreSQL, Python",
     },
     {
       id: "cloud",
@@ -84,7 +84,7 @@ export const areas = {
       tools: "AWS (SQS, SNS, Lambda, S3), Docker, Azure DevOps, Datadog",
     },
   ] satisfies Area[],
-  languages: "Languages: TypeScript, JavaScript, Java, SQL",
+  languages: "Languages: TypeScript, Python, Java, SQL",
 };
 
 export const experience = {
@@ -108,7 +108,7 @@ export const experience = {
       role: "LLM evaluation and AI code review",
       dates: "Nov 2025 – Present",
       summary:
-        "I review AI-generated code for correctness and check security findings against the source code.",
+        "Freelance work for Revelo. I review AI-generated code for correctness and check security findings against the source code.",
     },
     {
       company: "VR Software",
@@ -148,9 +148,11 @@ export const openSource = {
 };
 
 export const about = {
+  lead: "I'm a full stack engineer with more than five years of experience, and I have built software for healthcare, supermarkets and city transport.",
   paragraphs: [
-    "I started in 2021 as an intern writing Node.js APIs and automations. Since then I have worked on software for city transport, supermarkets and healthcare. I use AI coding agents every day, and I rely on types, tests and code review to keep the quality high.",
-    "Outside work, I play guitar, both acoustic and electric, and the violin.",
+    "I started in 2021 as an intern, writing Node.js APIs and automations. At Tivic I worked on a platform that transport operators use every day, and went from junior to mid-level in nine months. At VR Software I built the front end of a new platform and made search faster in one of its back-end services.",
+    "Today, at Medprev, I own features from start to finish: the data model, the API, the screen, and how it all behaves in production. Most of that work is in TypeScript. I use Python for data pipelines and AWS for event-driven services.",
+    "I use AI coding agents every day, and I review AI-generated code as freelance work. In both, I rely on types, tests and code review to keep the quality high.",
   ],
 };
 
