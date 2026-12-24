@@ -105,7 +105,7 @@ export const experience = {
     },
     {
       company: "Freelance",
-      role: "LLM evaluation and AI code review",
+      role: "LLM Evaluation and AI Code Review",
       dates: "Nov 2025 – Present",
       summary:
         "Freelance work for Revelo. I review AI-generated code for correctness and check security findings against the source code.",
@@ -150,8 +150,8 @@ export const openSource = {
 export const about = {
   lead: "I'm a full stack engineer with more than five years of experience, and I have built software for healthcare, supermarkets and city transport.",
   paragraphs: [
-    "I started in 2021 as an intern, writing Node.js APIs and automations. At Tivic I worked on a platform that transport operators use every day, and went from junior to mid-level in nine months. At VR Software I built the front end of a new platform and made search faster in one of its back-end services.",
-    "Today, at Medprev, I own features from start to finish: the data model, the API, the screen, and how it all behaves in production. Most of that work is in TypeScript. I use Python for data pipelines and AWS for event-driven services.",
+    "I started in 2021 as an intern, writing Node.js APIs and automations, while I finished my degree in Computer Engineering. Much of my work since then has been making existing systems better: refactoring old modules, speeding up queries and replacing duplicated code with shared components.",
+    "At Medprev I follow a feature from the data model to production. Most of that work is in TypeScript, with Python for data pipelines and AWS for event-driven services. When something breaks, I look for the root cause before I change the code.",
     "I use AI coding agents every day, and I review AI-generated code as freelance work. In both, I rely on types, tests and code review to keep the quality high.",
   ],
 };
