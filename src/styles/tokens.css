@@ -7,6 +7,7 @@
   --line: #2b2b2b;
   --line-strong: #474745;
   --accent: #f2b33d;
+  --accent-fill: #f2b33d;
   --on-accent: #1d1503;
 
   --sans: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
@@ -28,6 +29,5 @@
     --line: #dddcd8;
     --line-strong: #a9a8a3;
     --accent: #8a5a00;
-    --on-accent: #ffffff;
   }
 }

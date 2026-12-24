@@ -12,7 +12,7 @@
   z-index: 1;
   padding: 10px 16px;
   border-radius: 8px;
-  background: var(--accent);
+  background: var(--accent-fill);
   color: var(--on-accent);
   font-weight: 500;
   text-decoration: none;
