@@ -34,3 +34,78 @@ export function buildTicks(): Tick[] {
   }
   return ticks;
 }
+
+export interface AngleSample {
+  time: number;
+  angle: number;
+}
+
+export interface SpringState {
+  angle: number;
+  velocity: number;
+}
+
+const FULL_TURN = 360;
+const PROJECTION_SECONDS = 0.1;
+const MAX_PROJECTION_DEGREES = 120;
+const STIFFNESS = 260;
+const CRITICAL_DAMPING = 2 * Math.sqrt(STIFFNESS);
+const BOUNCY_DAMPING_RATIO = 0.78;
+const SETTLE_DISTANCE_DEGREES = 0.05;
+const SETTLE_SPEED_DEGREES = 1;
+
+export function stopAngle(index: number, count: number) {
+  return (index * FULL_TURN) / count;
+}
+
+export function nearestStop(angle: number, count: number) {
+  const turn = ((angle % FULL_TURN) + FULL_TURN) % FULL_TURN;
+  return Math.round(turn / (FULL_TURN / count)) % count;
+}
+
+export function unwrapNear(angle: number, reference: number) {
+  return angle + Math.round((reference - angle) / FULL_TURN) * FULL_TURN;
+}
+
+export function stopAngleNear(index: number, count: number, around: number) {
+  return unwrapNear(stopAngle(index, count), around);
+}
+
+export function pointerAngle(dx: number, dy: number) {
+  return (Math.atan2(dx, -dy) * 180) / Math.PI;
+}
+
+export function releaseVelocity(samples: AngleSample[]) {
+  const first = samples[0];
+  const last = samples[samples.length - 1];
+  if (!first || !last || last.time <= first.time) return 0;
+  return ((last.angle - first.angle) / (last.time - first.time)) * 1000;
+}
+
+export function releaseTarget(angle: number, velocity: number, count: number) {
+  const projection = Math.max(
+    -MAX_PROJECTION_DEGREES,
+    Math.min(MAX_PROJECTION_DEGREES, velocity * PROJECTION_SECONDS),
+  );
+  const projected = angle + projection;
+  const stop = nearestStop(projected, count);
+  return { stop, angle: stopAngleNear(stop, count, projected) };
+}
+
+export function stepSpring(
+  state: SpringState,
+  target: number,
+  seconds: number,
+  bouncy: boolean,
+) {
+  const damping = CRITICAL_DAMPING * (bouncy ? BOUNCY_DAMPING_RATIO : 1);
+  const force = -STIFFNESS * (state.angle - target) - damping * state.velocity;
+  const velocity = state.velocity + force * seconds;
+  const angle = state.angle + velocity * seconds;
+  const settled =
+    Math.abs(angle - target) < SETTLE_DISTANCE_DEGREES &&
+    Math.abs(velocity) < SETTLE_SPEED_DEGREES;
+  return settled
+    ? { angle: target, velocity: 0, settled }
+    : { angle, velocity, settled };
+}
