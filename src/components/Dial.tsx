@@ -74,7 +74,9 @@ export function Dial({ dial }: { dial: DialControl }) {
           </section>
         ))}
       </div>
-      <p className="meta dial-languages">{areas.languages}</p>
+      <p className="dial-languages">
+        <span>{areas.languages.label}</span> {areas.languages.names}
+      </p>
     </div>
   );
 }

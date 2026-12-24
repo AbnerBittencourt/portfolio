@@ -101,7 +101,7 @@ export const areas = {
       tools: "AWS (SQS, SNS, Lambda, S3), Docker, Azure DevOps, Datadog",
     },
   ] satisfies Area[],
-  languages: "Languages: TypeScript, Python, Java, SQL",
+  languages: { label: "Languages:", names: "TypeScript, Python, Java" },
 };
 
 export const experience = {

@@ -160,6 +160,13 @@
 .dial-languages {
   grid-area: 3 / 1;
   justify-self: center;
+  font-size: 1.0625rem;
+  font-weight: 560;
+}
+
+.dial-languages span {
+  color: var(--muted);
+  font-weight: 400;
 }
 
 .dial-area {
