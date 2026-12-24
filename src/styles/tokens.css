@@ -1,0 +1,33 @@
+:root {
+  color-scheme: dark light;
+
+  --bg: #151515;
+  --fg: #ececea;
+  --muted: #a3a3a0;
+  --line: #2b2b2b;
+  --line-strong: #474745;
+  --accent: #f2b33d;
+  --on-accent: #1d1503;
+
+  --sans: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --mono: "Martian Mono", ui-monospace, monospace;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+  --content: 1320px;
+  --pad: clamp(20px, 4vw, 56px);
+  --gap: 40px;
+  --section-gap: clamp(72px, 12vh, 136px);
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f3f3f1;
+    --fg: #161616;
+    --muted: #5b5b58;
+    --line: #dddcd8;
+    --line-strong: #a9a8a3;
+    --accent: #8a5a00;
+    --on-accent: #ffffff;
+  }
+}
