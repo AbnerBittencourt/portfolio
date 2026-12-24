@@ -107,6 +107,7 @@ export const experience = {
       company: "Revelo (Contractor)",
       role: "LLM Evaluation and AI Code Review",
       dates: "Nov 2025 – Present",
+      place: "Miami - FL - Remote",
       summary:
         "I review AI-generated code for correctness and check security findings against the source code.",
     },
