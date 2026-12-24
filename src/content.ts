@@ -67,8 +67,8 @@ export const areas = {
       id: "api",
       name: "API",
       summary:
-        "The services behind those screens: REST APIs, background jobs, webhooks and integrations with other systems.",
-      tools: "Node.js, NestJS, Express, TypeORM, microservices",
+        "Services that keep working when something around them fails: payments, third-party integrations, webhooks and background jobs.",
+      tools: "Node.js, NestJS, Redis, microservices, event-driven architecture, observability, Jest",
     },
     {
       id: "data",
