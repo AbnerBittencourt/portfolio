@@ -1,13 +1,19 @@
 import { areas } from "../content";
 import { buildTicks } from "../dial-geometry";
+import { useDial } from "../use-dial";
+import { useEnhanced } from "../use-enhanced";
 
 const ticks = buildTicks();
-const activeIndex = 0;
 
 export function Dial() {
+  const enhanced = useEnhanced();
+  const { active, faceRef, rotorRef, faceHandlers, onKeyDown, onStopClick } = useDial(
+    areas.items.length,
+  );
+
   return (
     <div className="dial">
-      <div className="dial-face">
+      <div className="dial-face" ref={faceRef} {...faceHandlers}>
         <svg className="dial-track" viewBox="-100 -100 200 200" aria-hidden="true" focusable="false">
           <circle className="dial-orbit" r="72" />
           {ticks.map((tick) => (
@@ -20,24 +26,61 @@ export function Dial() {
               y2={tick.y2}
             />
           ))}
+        </svg>
+        <svg
+          className="dial-rotor"
+          ref={rotorRef}
+          viewBox="-100 -100 200 200"
+          aria-hidden="true"
+          focusable="false"
+        >
           <path className="dial-arc" d="M-29.28 -65.78 A72 72 0 0 1 29.28 -65.78" />
         </svg>
-        <ul className="dial-stops" aria-label={areas.heading}>
-          {areas.items.map((area, index) => (
-            <li key={area.id} className={`dial-stop dial-stop-${index}`}>
-              <a
-                href={`#area-${area.id}`}
-                data-active={index === activeIndex ? "" : undefined}
+        <div className="dial-surface" data-dial-grip="ring" aria-hidden="true" />
+        <div className="dial-hub" aria-hidden="true" />
+        <ul
+          className="dial-stops"
+          aria-label={areas.heading}
+          role={enhanced ? "tablist" : undefined}
+          onKeyDown={onKeyDown}
+        >
+          {areas.items.map((area, index) => {
+            const selected = index === active;
+            return (
+              <li
+                key={area.id}
+                className={`dial-stop dial-stop-${index}`}
+                role={enhanced ? "presentation" : undefined}
               >
-                {area.name}
-              </a>
-            </li>
-          ))}
+                <a
+                  id={`tab-${area.id}`}
+                  href={`#area-${area.id}`}
+                  draggable={false}
+                  data-dial-grip="stop"
+                  data-active={selected ? "" : undefined}
+                  role={enhanced ? "tab" : undefined}
+                  aria-selected={enhanced ? selected : undefined}
+                  aria-controls={enhanced ? `area-${area.id}` : undefined}
+                  tabIndex={enhanced && !selected ? -1 : undefined}
+                  onClick={(event) => onStopClick(index, event)}
+                >
+                  {area.name}
+                </a>
+              </li>
+            );
+          })}
         </ul>
       </div>
       <div className="dial-areas">
-        {areas.items.map((area) => (
-          <section key={area.id} id={`area-${area.id}`} className="dial-area">
+        {areas.items.map((area, index) => (
+          <section
+            key={area.id}
+            id={`area-${area.id}`}
+            className="dial-area"
+            data-active={index === active ? "" : undefined}
+            role={enhanced ? "tabpanel" : undefined}
+            aria-labelledby={enhanced ? `tab-${area.id}` : undefined}
+          >
             <h2>{area.name}</h2>
             <p>{area.summary}</p>
             <p className="meta">{area.tools}</p>
