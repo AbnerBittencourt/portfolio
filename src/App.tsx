@@ -16,9 +16,9 @@ export function App() {
       <SiteNav />
       <main id="main" tabIndex={-1}>
         <Opening />
+        <About />
         <Experience />
         <OpenSource />
-        <About />
         <Contact />
       </main>
     </>
