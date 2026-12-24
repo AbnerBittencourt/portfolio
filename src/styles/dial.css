@@ -1,5 +1,5 @@
 .dial {
-  --ring: min(100%, 35rem, max(12rem, 100svh - 6rem));
+  --ring: min(100%, 35rem, max(12rem, 100svh - 8rem));
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 28px;
@@ -208,7 +208,7 @@
 }
 
 @container (min-width: 30rem) {
-  @media (scripting: enabled) and (min-height: 36rem) {
+  @media (scripting: enabled) and (min-height: 38rem) {
     .dial-areas {
       grid-area: 1 / 1;
       justify-self: center;
