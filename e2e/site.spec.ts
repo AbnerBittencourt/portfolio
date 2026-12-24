@@ -139,14 +139,13 @@ test("the pr-panel demo shows the worst state", async ({ page }) => {
 test.describe("from another time zone", () => {
   test.use({ timezoneId: "Asia/Kolkata", locale: "en-GB" });
 
-  test("the clock converts a chosen time to Brazil", async ({ page }) => {
+  test("the clock shows both times and the difference", async ({ page }) => {
+    await page.clock.setFixedTime(new Date("2026-06-10T10:30:00Z"));
     await page.goto("/");
     const contact = page.locator("#contact");
-    await expect(contact).toContainText("You are 8 hours and 30 minutes ahead of me.");
-    await contact.getByRole("slider").fill("960");
-    await expect(contact).toContainText("16:00 for you");
     await expect(contact.locator(".time-value")).toHaveText("7:30");
-    await contact.getByRole("button", { name: "Back to now" }).click();
-    await expect(contact.getByRole("button", { name: "Back to now" })).toBeHidden();
+    await expect(contact).toContainText("16:00 for you");
+    await expect(contact).toContainText("You are 8 hours and 30 minutes ahead of me.");
+    await expect(contact).toContainText("I can overlap with US and European working hours.");
   });
 });

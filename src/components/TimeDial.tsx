@@ -3,14 +3,13 @@ import {
   clockAngle,
   describeDifference,
   formatClock,
-  MINUTES_PER_DAY,
   minutesAheadOfBrazil,
   wrapDay,
 } from "../time-dial";
+import { contact } from "../content";
 import { useEnhanced } from "../use-enhanced";
 import { DialTrack } from "./DialTrack";
 
-const SLIDER_STEP = 15;
 const REFRESH_MS = 10_000;
 
 function minutesNow() {
@@ -19,23 +18,21 @@ function minutesNow() {
 }
 
 function LiveTimeDial() {
-  const [now, setNow] = useState(minutesNow);
-  const [chosen, setChosen] = useState<number | null>(null);
+  const [yours, setYours] = useState(minutesNow);
   const ahead = minutesAheadOfBrazil(new Date().getTimezoneOffset());
-  const yours = chosen ?? now;
   const mine = wrapDay(yours - ahead);
   const locale = navigator.language;
 
   useEffect(() => {
-    const timer = window.setInterval(() => setNow(minutesNow()), REFRESH_MS);
+    const timer = window.setInterval(() => setYours(minutesNow()), REFRESH_MS);
     return () => window.clearInterval(timer);
   }, []);
 
   return (
     <>
-      <div className="time-face" aria-hidden="true">
+      <div className="time-face">
         <DialTrack angle={clockAngle(mine)} />
-        <svg className="dial-rotor" viewBox="-100 -100 200 200" focusable="false">
+        <svg className="dial-rotor" viewBox="-100 -100 200 200" aria-hidden="true" focusable="false">
           {ahead !== 0 && (
             <circle className="time-you" r="6" cy="-72" transform={`rotate(${clockAngle(yours)})`} />
           )}
@@ -52,31 +49,16 @@ function LiveTimeDial() {
         </div>
       </div>
       <p className="time-difference">{describeDifference(ahead)}</p>
-      <label className="time-slider">
-        <span className="meta">Pick a time for a call</span>
-        <input
-          type="range"
-          min={0}
-          max={MINUTES_PER_DAY - SLIDER_STEP}
-          step={SLIDER_STEP}
-          value={yours}
-          aria-valuetext={`${formatClock(yours, locale)} for you, ${formatClock(mine, locale)} for me`}
-          onChange={(event) => setChosen(Number(event.target.value))}
-        />
-      </label>
-      <button
-        type="button"
-        className="time-reset"
-        data-shown={chosen === null ? undefined : ""}
-        onClick={() => setChosen(null)}
-      >
-        Back to now
-      </button>
+      <p className="time-availability">{contact.availability}</p>
     </>
   );
 }
 
 export function TimeDial() {
   const enhanced = useEnhanced();
-  return <div className="time-dial">{enhanced && <LiveTimeDial />}</div>;
+  return (
+    <div className="time-dial">
+      {enhanced ? <LiveTimeDial /> : <p className="time-availability">{contact.availability}</p>}
+    </div>
+  );
 }

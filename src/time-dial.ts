@@ -1,4 +1,4 @@
-export const MINUTES_PER_DAY = 1440;
+const MINUTES_PER_DAY = 1440;
 const BRAZIL_OFFSET_MINUTES = -180;
 
 export function wrapDay(minutes: number) {

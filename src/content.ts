@@ -267,6 +267,7 @@ export const contact = {
     { label: "LinkedIn", href: linkedin },
     ".",
   ] satisfies (string | Link)[],
+  availability: "I can overlap with US and European working hours.",
 };
 
 export const notFound = {
