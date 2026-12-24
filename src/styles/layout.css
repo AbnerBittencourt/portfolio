@@ -24,19 +24,48 @@
   outline-color: var(--fg);
 }
 
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .site-header {
-  padding-top: 8px;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding-block: 6px;
+}
+
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -20px;
+  z-index: -1;
+  background: linear-gradient(var(--bg) 60%, transparent);
+  pointer-events: none;
+}
+
+.site-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(8px, 2vw, 20px);
 }
 
 .site-nav {
   display: flex;
   justify-content: flex-end;
   flex-wrap: wrap;
-  column-gap: clamp(14px, 3vw, 32px);
-  font-size: clamp(0.84rem, 0.8rem + 0.2vw, 0.9375rem);
+  column-gap: clamp(10px, 3vw, 32px);
+  font-size: clamp(0.82rem, 0.76rem + 0.25vw, 0.9375rem);
 }
 
 .site-nav a {
+  position: relative;
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -45,12 +74,109 @@
   white-space: nowrap;
 }
 
+.site-nav a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 9px;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms var(--ease-out);
+}
+
+.site-nav a[aria-current] {
+  color: var(--fg);
+}
+
+.site-nav a[aria-current]::after {
+  transform: none;
+}
+
+.mini-dial {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mini-dial {
+  gap: 10px;
+  margin-right: auto;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition:
+    opacity 200ms ease,
+    transform 260ms var(--ease-out),
+    visibility 0s 260ms;
+}
+
+.mini-dial[data-shown] {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 200ms ease,
+    transform 260ms var(--ease-out);
+}
+
+.mini-dial svg {
+  width: 36px;
+  fill: none;
+}
+
+.mini-dial-track {
+  stroke: var(--line-strong);
+  stroke-width: 1.5;
+}
+
+.mini-dial-arc {
+  stroke: var(--accent);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+@media (max-width: 639px) {
+  .mini-dial {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+    background: var(--bg);
+    transform: translateY(12px);
+  }
+
+  .mini-dial .meta {
+    display: none;
+  }
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
 @media (hover: hover) and (pointer: fine) {
-  .site-nav a:hover {
+  .site-nav a:hover,
+  .mini-dial:hover .meta {
     color: var(--fg);
   }
 }
 
 main {
+  overflow-x: clip;
   padding-bottom: clamp(96px, 16vh, 160px);
 }

@@ -7,14 +7,15 @@ import {
   releaseVelocity,
   stepSpring,
   stopAngleNear,
+  tickReach,
   unwrapNear,
 } from "./dial-geometry";
 
 describe("buildTicks", () => {
   const ticks = buildTicks();
 
-  it("draws a tick every 10 degrees around the ring", () => {
-    expect(ticks).toHaveLength(36);
+  it("draws a tick every 5 degrees around the ring", () => {
+    expect(ticks).toHaveLength(72);
   });
 
   it("marks one major tick at each of the four stops", () => {
@@ -26,11 +27,11 @@ describe("buildTicks", () => {
     expect(top?.major).toBe(true);
     expect(top?.x1).toBeCloseTo(0);
     expect(top?.y1).toBeCloseTo(-80);
-    expect(top?.y2).toBeCloseTo(-84);
+    expect(top?.y2).toBeCloseTo(-97);
   });
 
   it("puts the quarter-turn tick on the right side", () => {
-    const right = ticks[9];
+    const right = ticks[18];
     expect(right?.major).toBe(true);
     expect(right?.x1).toBeCloseTo(80);
     expect(right?.x2).toBeCloseTo(84);
@@ -38,10 +39,24 @@ describe("buildTicks", () => {
   });
 
   it("makes minor ticks start closer to the center than the outer edge", () => {
-    const minor = ticks[1];
+    const minor = ticks[30];
     expect(minor?.major).toBe(false);
-    expect(Math.hypot(minor?.x1 ?? 0, minor?.y1 ?? 0)).toBeCloseTo(78, 1);
+    expect(Math.hypot(minor?.x1 ?? 0, minor?.y1 ?? 0)).toBeCloseTo(80, 1);
     expect(Math.hypot(minor?.x2 ?? 0, minor?.y2 ?? 0)).toBeCloseTo(84, 1);
+  });
+});
+
+describe("tickReach", () => {
+  const length = (index: number, angle: number) => {
+    const { x, y } = tickReach(index, angle);
+    return Math.hypot(x, y);
+  };
+
+  it("swells around the arc and follows it across a full turn", () => {
+    expect(length(18, 90)).toBeCloseTo(97, 1);
+    expect(length(18, 450)).toBeCloseTo(97, 1);
+    expect(length(18, 270)).toBeCloseTo(84, 1);
+    expect(length(20, 90)).toBeLessThan(length(19, 90));
   });
 });
 

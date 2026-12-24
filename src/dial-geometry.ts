@@ -6,13 +6,16 @@ export interface Tick {
   x2: number;
   y2: number;
   major: boolean;
+  near: boolean;
 }
 
-const TICK_STEP_DEGREES = 10;
+const TICK_STEP_DEGREES = 5;
 const MAJOR_STEP_DEGREES = 90;
 const TICK_OUTER_RADIUS = 84;
 const MAJOR_INNER_RADIUS = 80;
-const MINOR_INNER_RADIUS = 78;
+const MINOR_INNER_RADIUS = 80;
+const NEAR_DEGREES = 48;
+const NEAR_REACH = 13;
 
 function round(value: number) {
   return Math.round(value * 100) / 100;
@@ -26,13 +29,21 @@ function pointAt(degrees: number, radius: number) {
   };
 }
 
-export function buildTicks(): Tick[] {
+export function tickReach(index: number, angle: number) {
+  const degrees = index * TICK_STEP_DEGREES;
+  const away = Math.abs(unwrapNear(degrees, angle) - angle);
+  const near = away < NEAR_DEGREES;
+  const swell = near ? (1 + Math.cos((away / NEAR_DEGREES) * Math.PI)) / 2 : 0;
+  return { ...pointAt(degrees, TICK_OUTER_RADIUS + swell * NEAR_REACH), near };
+}
+
+export function buildTicks(angle = 0): Tick[] {
   const ticks: Tick[] = [];
   for (let degrees = 0; degrees < 360; degrees += TICK_STEP_DEGREES) {
     const major = degrees % MAJOR_STEP_DEGREES === 0;
     const inner = pointAt(degrees, major ? MAJOR_INNER_RADIUS : MINOR_INNER_RADIUS);
-    const outer = pointAt(degrees, TICK_OUTER_RADIUS);
-    ticks.push({ x1: inner.x, y1: inner.y, x2: outer.x, y2: outer.y, major });
+    const outer = tickReach(ticks.length, angle);
+    ticks.push({ x1: inner.x, y1: inner.y, x2: outer.x, y2: outer.y, major, near: outer.near });
   }
   return ticks;
 }

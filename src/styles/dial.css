@@ -1,8 +1,9 @@
 .dial {
-  --ring: min(100%, 35rem, max(12rem, 100svh - 8rem));
+  position: relative;
+  --ring: min(100%, 46rem, max(12rem, 100svh - 17rem));
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 28px;
+  gap: 18px;
   min-width: 0;
   container-type: inline-size;
 }
@@ -44,6 +45,11 @@
 
 .dial-tick-major {
   stroke: var(--muted);
+}
+
+.dial-tick[data-near] {
+  stroke: var(--accent);
+  stroke-width: 1.5px;
 }
 
 .dial-arc {
@@ -134,11 +140,12 @@
 
 .dial-stop a[data-active] {
   background: var(--accent-fill);
-  border-color: var(--accent);
+  border-color: var(--accent-fill);
   color: var(--on-accent);
 }
 
 .dial-areas {
+  position: relative;
   grid-area: 2 / 1;
   display: grid;
   gap: 24px 40px;
@@ -152,6 +159,7 @@
 
 .dial-languages {
   grid-area: 3 / 1;
+  justify-self: center;
 }
 
 .dial-area {
@@ -166,7 +174,9 @@
 }
 
 .dial-area p {
+  max-width: 56ch;
   margin-top: 6px;
+  margin-inline: auto;
   line-height: 1.45;
 }
 
@@ -200,6 +210,14 @@
 
   .dial-area:not([data-active]) {
     visibility: hidden;
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  .dial-area[data-active] {
+    transition:
+      opacity 220ms ease,
+      transform 320ms var(--ease-out);
   }
 
   .dial-languages {
@@ -207,27 +225,11 @@
   }
 }
 
-@container (min-width: 30rem) {
-  @media (scripting: enabled) and (min-height: 38rem) {
-    .dial-areas {
-      grid-area: 1 / 1;
-      justify-self: center;
-      align-self: center;
-      width: calc(var(--ring) / 2);
-      pointer-events: none;
-    }
-
-    .dial-areas .dial-area h2 {
-      font-size: 1.5rem;
-    }
-
-    .dial-languages {
-      grid-area: 2 / 1;
-    }
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
+  .dial-area:not([data-active]) {
+    transform: none;
+  }
+
   .dial-stop a {
     transition:
       background-color 160ms ease,

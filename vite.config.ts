@@ -4,6 +4,7 @@ import { defineConfig } from "vitest/config";
 
 export default defineConfig(({ isSsrBuild }) => ({
   plugins: [react()],
+  define: { __BUILD_MONTH__: JSON.stringify(new Date().toISOString().slice(0, 7)) },
   build: {
     rolldownOptions: {
       input: {

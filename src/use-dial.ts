@@ -3,6 +3,7 @@ import type { KeyboardEvent, MouseEvent, PointerEvent } from "react";
 import { prefersReducedMotion } from "./motion";
 import {
   nearestStop,
+  tickReach,
   pointerAngle,
   releaseTarget,
   releaseVelocity,
@@ -33,6 +34,7 @@ export function useDial(stopCount: number) {
   const [active, setActive] = useState(0);
   const faceRef = useRef<HTMLDivElement>(null);
   const rotorRef = useRef<SVGSVGElement>(null);
+  const miniRotorRef = useRef<SVGGElement>(null);
   const activeRef = useRef(0);
   const angleRef = useRef(0);
   const velocityRef = useRef(0);
@@ -44,8 +46,15 @@ export function useDial(stopCount: number) {
   useEffect(() => () => cancelAnimationFrame(frameRef.current), []);
 
   function render() {
-    const rotor = rotorRef.current;
-    if (rotor) rotor.style.transform = `rotate(${angleRef.current.toFixed(2)}deg)`;
+    const turn = `rotate(${angleRef.current.toFixed(2)}deg)`;
+    if (rotorRef.current) rotorRef.current.style.transform = turn;
+    if (miniRotorRef.current) miniRotorRef.current.style.transform = turn;
+    faceRef.current?.querySelectorAll<SVGLineElement>(".dial-tick").forEach((tick, index) => {
+      const reach = tickReach(index, angleRef.current);
+      tick.setAttribute("x2", String(reach.x));
+      tick.setAttribute("y2", String(reach.y));
+      tick.toggleAttribute("data-near", reach.near);
+    });
   }
 
   function choose(index: number) {
@@ -84,7 +93,7 @@ export function useDial(stopCount: number) {
     frameRef.current = requestAnimationFrame(step);
   }
 
-  function goTo(index: number, focus: boolean, instant = false) {
+  function goTo(index: number, focus = false, instant = false) {
     choose(index);
     settle(stopAngleNear(index, stopCount, angleRef.current), velocityRef.current, false, instant);
     if (focus) {
@@ -208,6 +217,8 @@ export function useDial(stopCount: number) {
     active,
     faceRef,
     rotorRef,
+    miniRotorRef,
+    goTo,
     onKeyDown,
     onStopClick,
     faceHandlers: {
@@ -218,3 +229,5 @@ export function useDial(stopCount: number) {
     },
   };
 }
+
+export type DialControl = ReturnType<typeof useDial>;

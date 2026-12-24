@@ -1,14 +1,13 @@
 import { areas } from "../content";
 import { ARC_PATH } from "../dial-geometry";
-import { useDial } from "../use-dial";
+import type { DialControl } from "../use-dial";
+import { DialScene } from "./DialScene";
 import { DialTrack } from "./DialTrack";
 import { useEnhanced } from "../use-enhanced";
 
-export function Dial() {
+export function Dial({ dial }: { dial: DialControl }) {
   const enhanced = useEnhanced();
-  const { active, faceRef, rotorRef, faceHandlers, onKeyDown, onStopClick } = useDial(
-    areas.items.length,
-  );
+  const { active, faceRef, rotorRef, faceHandlers, onKeyDown, onStopClick } = dial;
 
   return (
     <div className="dial">
@@ -25,6 +24,7 @@ export function Dial() {
         </svg>
         <div className="dial-surface" data-dial-grip="ring" aria-hidden="true" />
         <div className="dial-hub" aria-hidden="true" />
+        <DialScene area={areas.items[active]?.id ?? "interface"} />
         <ul
           className="dial-stops"
           aria-label={areas.heading}

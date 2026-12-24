@@ -1,7 +1,14 @@
 import { experience, sections } from "../content";
+import { CareerSpan } from "./CareerSpan";
 import { Section } from "./Section";
+import { ToolTag } from "./ToolTag";
 
-export function Experience() {
+interface ExperienceProps {
+  area: string;
+  onArea: (index: number) => void;
+}
+
+export function Experience({ area, onArea }: ExperienceProps) {
   return (
     <Section section={sections.experience}>
       <ol className="entries">
@@ -18,20 +25,36 @@ export function Experience() {
                   ))}
                 </ul>
               )}
+              {job.tools && (
+                <ul className="tools" aria-label={`Tools at ${job.company}`}>
+                  {job.tools.map((tool) => (
+                    <li key={tool.name}>
+                      <ToolTag tool={tool} area={area} onArea={onArea} />
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
-            <p className="entry-when meta">
-              <span>{job.dates}</span>
-              {job.place && <span>{job.place}</span>}
-            </p>
+            <div className="entry-when meta">
+              <p>{job.dates}</p>
+              {job.place && <p>{job.place}</p>}
+              <CareerSpan from={job.from} to={job.to} />
+            </div>
           </li>
         ))}
       </ol>
-      <div className="grid-3 more">
-        <div className="grid-main">
-          <p>{experience.earlier}</p>
-          <p>{experience.education}</p>
-        </div>
-      </div>
+      <dl className="background">
+        {experience.background.map((item) => (
+          <div key={item.title} className="grid-3">
+            <dt>{item.title}</dt>
+            {item.lines.map((line) => (
+              <dd key={line} className="grid-main">
+                {line}
+              </dd>
+            ))}
+          </div>
+        ))}
+      </dl>
     </Section>
   );
 }

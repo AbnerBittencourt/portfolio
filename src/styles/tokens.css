@@ -1,7 +1,25 @@
+@property --bg {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #14120f;
+}
+
+@property --accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f2b33d;
+}
+
+@property --accent-fill {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f2b33d;
+}
+
 :root {
   color-scheme: dark light;
 
-  --bg: #151515;
+  --bg: #14120f;
   --fg: #ececea;
   --muted: #a3a3a0;
   --line: #2b2b2b;
@@ -13,21 +31,72 @@
   --sans: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
   --mono: "Martian Mono", ui-monospace, monospace;
 
+  --ci-passed: #57d98a;
+  --ci-running: #f2c53d;
+  --ci-failed: #ff7a68;
+
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 
   --content: 1320px;
   --pad: clamp(20px, 4vw, 56px);
   --gap: 40px;
-  --section-gap: clamp(72px, 12vh, 136px);
+  --section-gap: clamp(88px, 16vh, 176px);
+
+  transition:
+    --bg 700ms ease,
+    --accent 700ms ease,
+    --accent-fill 700ms ease;
+}
+
+:root[data-area="api"] {
+  --bg: #15100f;
+  --accent: #ff8a66;
+  --accent-fill: #ff8a66;
+}
+
+:root[data-area="data"] {
+  --bg: #0e1411;
+  --accent: #63d79a;
+  --accent-fill: #63d79a;
+}
+
+:root[data-area="cloud"] {
+  --bg: #0e1218;
+  --accent: #82b8ff;
+  --accent-fill: #82b8ff;
 }
 
 @media (prefers-color-scheme: light) {
   :root {
-    --bg: #f3f3f1;
+    --bg: #f6f2ea;
     --fg: #161616;
     --muted: #5b5b58;
     --line: #dddcd8;
     --line-strong: #a9a8a3;
     --accent: #8a5a00;
+    --ci-passed: #1c7f47;
+    --ci-running: #a87400;
+    --ci-failed: #c23a26;
+  }
+
+  :root[data-area="api"] {
+    --bg: #f8efeb;
+    --accent: #a83c1a;
+  }
+
+  :root[data-area="data"] {
+    --bg: #edf4ef;
+    --accent: #1c6e42;
+  }
+
+  :root[data-area="cloud"] {
+    --bg: #edf2f8;
+    --accent: #1f5ca8;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    transition: none;
   }
 }

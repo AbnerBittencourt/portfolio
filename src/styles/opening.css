@@ -1,4 +1,5 @@
 .opening {
+  position: relative;
   display: grid;
   gap: 48px;
   padding-top: clamp(24px, 4vh, 48px);
@@ -14,10 +15,47 @@
   }
 }
 
+.opening-id {
+  position: relative;
+}
+
+.name-line {
+  display: inline-block;
+  overflow: clip;
+  overflow-clip-margin: 0.04em;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+  vertical-align: top;
+}
+
+.name-line > span {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .name-line > span {
+    animation: name-rise 700ms var(--ease-out) backwards;
+  }
+
+  .name-line:nth-child(2) > span {
+    animation-delay: 70ms;
+  }
+
+  .name-line:nth-child(3) > span {
+    animation-delay: 140ms;
+  }
+}
+
+@keyframes name-rise {
+  from {
+    transform: translateY(105%);
+  }
+}
+
 .opening h1 {
   max-width: 9ch;
   overflow-wrap: anywhere;
-  font-size: clamp(2.5rem, 1.3rem + 4vw, 4.6rem);
+  font-size: clamp(2.6rem, 1.2rem + 4.8vw, 5.6rem);
   font-weight: 600;
   line-height: 0.98;
   letter-spacing: -0.028em;
@@ -45,4 +83,13 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
+}
+
+.dial-face::before {
+  content: "";
+  position: absolute;
+  inset: -42%;
+  z-index: -1;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--accent-fill) 20%, transparent), transparent);
+  pointer-events: none;
 }

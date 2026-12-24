@@ -1,0 +1,392 @@
+.dial-stage {
+  position: absolute;
+  inset: calc(14% + 58px);
+  pointer-events: none;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.scene:not([data-active]) {
+  visibility: hidden;
+}
+
+.scene * {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.scene-outline {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.scene-solid {
+  fill: var(--bg);
+}
+
+.scene-soft {
+  fill: color-mix(in srgb, var(--fg) 24%, transparent);
+}
+
+.scene-text {
+  fill: var(--fg);
+}
+
+.scene-accent {
+  fill: var(--accent-fill);
+}
+
+.scene-label {
+  fill: var(--muted);
+  font-family: var(--mono);
+  font-size: 13px;
+  text-anchor: middle;
+}
+
+.ui-pointer {
+  stroke: var(--bg);
+  stroke-width: 2;
+}
+
+.api-refused,
+.api-label-failed,
+.api-label-retry,
+.api-first {
+  opacity: 0;
+}
+
+.api-refused {
+  fill: var(--ci-failed);
+}
+
+.api-accepted {
+  fill: var(--ci-passed);
+}
+
+.api-check {
+  fill: none;
+  stroke: var(--on-accent);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cloud-slot {
+  stroke: color-mix(in srgb, var(--fg) 24%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scene[data-active] .scene-draw {
+    stroke-dasharray: 1;
+    animation: scene-draw 700ms var(--ease-out) backwards;
+  }
+
+  .scene[data-active] .ui-menu {
+    animation: scene-from-left 450ms 350ms var(--ease-out) backwards;
+  }
+
+  .scene[data-active] .ui-card {
+    animation: scene-rise 450ms 500ms var(--ease-out) backwards;
+  }
+
+  .scene[data-active] .ui-card + .ui-card {
+    animation-delay: 600ms;
+  }
+
+  .scene[data-active] .ui-card + .ui-card + .ui-card {
+    animation-delay: 700ms;
+  }
+
+  .scene[data-active] .ui-button {
+    animation:
+      scene-pop 350ms 900ms var(--ease-out) backwards,
+      scene-press 260ms 1850ms ease;
+  }
+
+  .scene[data-active] .ui-pointer {
+    animation: ui-pointer 800ms 1050ms cubic-bezier(0.77, 0, 0.175, 1) backwards;
+  }
+
+  .scene[data-active] .api-first {
+    animation: api-first 1500ms 300ms linear;
+  }
+
+  .scene[data-active] .api-refused {
+    animation: scene-blink 750ms 900ms ease;
+  }
+
+  .scene[data-active] .api-label-failed {
+    animation: scene-blink 750ms 900ms ease;
+  }
+
+  .scene[data-active] .api-label-retry {
+    animation: scene-blink 750ms 1700ms ease;
+  }
+
+  .scene[data-active] .api-second {
+    animation: api-second 1500ms 1850ms linear backwards;
+  }
+
+  .scene[data-active] .api-accepted {
+    animation: scene-fade 200ms 2450ms ease backwards;
+  }
+
+  .scene[data-active] .api-check {
+    stroke-dasharray: 1;
+    animation:
+      scene-fade 1ms 2520ms backwards,
+      scene-draw 320ms 2520ms var(--ease-out) backwards;
+  }
+
+  .scene[data-active] .api-label-done {
+    animation: scene-fade 250ms 3200ms ease backwards;
+  }
+
+  .scene[data-active] .data-cells rect {
+    animation: data-sort 900ms 350ms cubic-bezier(0.77, 0, 0.175, 1) backwards;
+  }
+
+  .data-cells rect:nth-child(5n + 1) {
+    --from: translate(70px, 60px) rotate(24deg);
+  }
+
+  .data-cells rect:nth-child(5n + 2) {
+    --from: translate(-58px, 34px) rotate(-38deg);
+  }
+
+  .data-cells rect:nth-child(5n + 3) {
+    --from: translate(46px, -48px) rotate(52deg);
+  }
+
+  .data-cells rect:nth-child(5n + 4) {
+    --from: translate(-82px, -26px) rotate(-16deg);
+  }
+
+  .data-cells rect:nth-child(5n + 5) {
+    --from: translate(20px, 52px) rotate(68deg);
+  }
+
+  .scene[data-active] .data-cells rect:nth-child(3n) {
+    animation-delay: 450ms;
+  }
+
+  .scene[data-active] .data-cells rect:nth-child(4n) {
+    animation-delay: 550ms;
+  }
+
+  .scene[data-active] .cloud-message {
+    animation: cloud-message-1 3200ms 200ms cubic-bezier(0.77, 0, 0.175, 1) backwards;
+  }
+
+  .scene[data-active] .cloud-message + .cloud-message {
+    animation-name: cloud-message-2;
+  }
+
+  .scene[data-active] .cloud-message + .cloud-message + .cloud-message {
+    animation-name: cloud-message-3;
+  }
+
+  .scene[data-active] .cloud-gear {
+    animation: cloud-gear 2300ms 1100ms cubic-bezier(0.77, 0, 0.175, 1);
+  }
+}
+
+@keyframes scene-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes scene-from-left {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+}
+
+@keyframes scene-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+@keyframes scene-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+@keyframes scene-press {
+  50% {
+    transform: scale(0.92);
+  }
+}
+
+@keyframes scene-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes scene-blink {
+  15%,
+  75% {
+    opacity: 1;
+  }
+}
+
+@keyframes ui-pointer {
+  from {
+    opacity: 0;
+    transform: translate(110px, -70px);
+  }
+
+  20% {
+    opacity: 1;
+  }
+}
+
+@keyframes api-first {
+  0% {
+    opacity: 1;
+    transform: none;
+  }
+
+  40% {
+    opacity: 1;
+    transform: translateX(122px);
+  }
+
+  80% {
+    opacity: 1;
+    transform: translateX(30px);
+  }
+
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+
+@keyframes api-second {
+  0% {
+    opacity: 0;
+    transform: none;
+  }
+
+  40%,
+  50% {
+    transform: translateX(122px);
+  }
+
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes data-sort {
+  from {
+    transform: var(--from);
+  }
+}
+
+@keyframes cloud-message-1 {
+  0% {
+    opacity: 0;
+    transform: translate(-200px, -72px);
+  }
+
+  15%,
+  25% {
+    opacity: 1;
+    transform: translate(-62px, -72px);
+  }
+
+  40%,
+  46% {
+    transform: translate(30px, -72px);
+  }
+
+  58%,
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes cloud-message-2 {
+  0%,
+  5% {
+    opacity: 0;
+    transform: translate(-230px, -72px);
+  }
+
+  20%,
+  30% {
+    opacity: 1;
+    transform: translate(-132px, -72px);
+  }
+
+  40%,
+  46% {
+    transform: translate(-92px, -72px);
+  }
+
+  60%,
+  66% {
+    transform: translate(0, -72px);
+  }
+
+  78%,
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes cloud-message-3 {
+  0%,
+  10% {
+    opacity: 0;
+    transform: translate(-260px, -72px);
+  }
+
+  25%,
+  32% {
+    opacity: 1;
+    transform: translate(-202px, -72px);
+  }
+
+  42%,
+  48% {
+    transform: translate(-162px, -72px);
+  }
+
+  60%,
+  66% {
+    transform: translate(-122px, -72px);
+  }
+
+  80%,
+  86% {
+    transform: translate(-30px, -72px);
+  }
+
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes cloud-gear {
+  to {
+    transform: rotate(360deg);
+  }
+}

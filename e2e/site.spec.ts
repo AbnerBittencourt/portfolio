@@ -112,3 +112,41 @@ test.describe("without JavaScript", () => {
     await expect(body).toContainText("I'm open to remote roles.");
   });
 });
+
+test("the dial colors the whole page, and so do the tools and the small dial", async ({ page }) => {
+  await page.goto("/");
+  const area = () => page.locator("html").getAttribute("data-area");
+  await page.getByRole("tab", { name: "Cloud" }).click();
+  await expect.poll(area).toBe("cloud");
+  await page.getByRole("button", { name: "Java" }).click();
+  await expect.poll(area).toBe("api");
+  await expect(page.getByRole("button", { name: "NestJS" })).toHaveCount(2);
+  await expect(page.getByRole("button", { name: "NestJS" }).first()).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: /Turn the dial/ }).click();
+  await expect.poll(area).toBe("data");
+});
+
+test("the pr-panel demo shows the worst state", async ({ page }) => {
+  await page.goto("/");
+  const demo = page.getByRole("group", { name: "pr-panel demo" });
+  await expect(demo.getByRole("status")).toContainText("running");
+  await demo.getByRole("button", { name: /#128/ }).click();
+  await expect(demo.getByRole("status")).toContainText("failed");
+  await demo.getByRole("button", { name: /#128/ }).click();
+  await expect(demo.getByRole("status")).toContainText("passed");
+});
+
+test.describe("from another time zone", () => {
+  test.use({ timezoneId: "Asia/Kolkata", locale: "en-GB" });
+
+  test("the clock converts a chosen time to Brazil", async ({ page }) => {
+    await page.goto("/");
+    const contact = page.locator("#contact");
+    await expect(contact).toContainText("You are 8 hours and 30 minutes ahead of me.");
+    await contact.getByRole("slider").fill("960");
+    await expect(contact).toContainText("16:00 for you");
+    await expect(contact.locator(".time-value")).toHaveText("7:30");
+    await contact.getByRole("button", { name: "Back to now" }).click();
+    await expect(contact.getByRole("button", { name: "Back to now" })).toBeHidden();
+  });
+});

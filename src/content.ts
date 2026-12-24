@@ -15,10 +15,18 @@ export interface Area {
   tools: string;
 }
 
+export interface Tool {
+  name: string;
+  areas?: string[];
+}
+
 export interface Job {
   company: string;
   role: string;
   dates: string;
+  from: string;
+  to?: string;
+  tools?: Tool[];
   place?: string;
   summary: string;
   highlights?: string[];
@@ -29,6 +37,15 @@ export interface Project {
   summary: string;
   motivation: string;
   link: Link;
+}
+
+export type CiState = "passed" | "running" | "failed";
+
+export interface PullRequest {
+  repository: string;
+  number: number;
+  title: string;
+  state: CiState;
 }
 
 const email = "mailto:abnerrocha00@gmail.com";
@@ -74,7 +91,7 @@ export const areas = {
       id: "data",
       name: "Data",
       summary: "Data models, queries that stay fast, and ETL pipelines in Python.",
-      tools: "PostgreSQL, Python",
+      tools: "PostgreSQL, Python, Apache Airflow",
     },
     {
       id: "cloud",
@@ -93,43 +110,117 @@ export const experience = {
       company: "Medprev",
       role: "Software Engineer",
       dates: "Sep 2023 – Present",
+      from: "2023-09",
       place: "Curitiba - PR - Remote",
       summary:
-        "Healthcare marketplace where patients book and pay for appointments and exams. I build features end to end, with NestJS and PostgreSQL on the back end and Vue.js on the front end.",
+        "Healthcare marketplace where patients book and pay for appointments and exams. I build features end to end, with NestJS and PostgreSQL on the back end and Vue.js and React on the front end.",
       highlights: [
         "Built the serverless pipeline on AWS (SNS, SQS and Lambda) that sends events from the booking site to Meta's Conversions API, improving ad attribution for paid campaigns.",
         "Refactored the financial module end to end, giving internal teams clearer data and unblocking new billing and reporting features.",
+        "Delivered customer-facing features across the patient booking journey, from coupons to partner pre-registration.",
         "Moved legacy Vue.js components in the admin app to the shared design system, removing duplicated code.",
+        "Maintain Python ETL pipelines orchestrated with Apache Airflow.",
         "Run the team's daily production health check with Datadog and AWS, and triage incidents.",
+      ],
+      tools: [
+        { name: "TypeScript", areas: ["interface", "api"] },
+        { name: "React", areas: ["interface"] },
+        { name: "Vue.js", areas: ["interface"] },
+        { name: "Node.js", areas: ["api"] },
+        { name: "NestJS", areas: ["api"] },
+        { name: "Redis", areas: ["api"] },
+        { name: "Jest", areas: ["api"] },
+        { name: "PostgreSQL", areas: ["data"] },
+        { name: "Python", areas: ["data"] },
+        { name: "Airflow", areas: ["data"] },
+        { name: "AWS", areas: ["cloud"] },
+        { name: "Docker", areas: ["cloud"] },
+        { name: "Azure DevOps", areas: ["cloud"] },
+        { name: "Datadog", areas: ["cloud"] },
       ],
     },
     {
       company: "Revelo (Contractor)",
       role: "LLM Evaluation and AI Code Review",
       dates: "Nov 2025 – Present",
+      from: "2025-11",
       place: "Miami - FL - Remote",
-      summary:
-        "I review AI-generated code for correctness and check security findings against the source code.",
+      summary: "I check whether code written by AI models is correct and safe, and explain why.",
+      highlights: [
+        "Review AI-generated code and technical assessments for correctness, and write the justification for each verdict.",
+        "Audit security findings against the source code, checking reachability, impact and exploitability.",
+        "Refactor AI-generated web applications until they meet the design spec, with unit tests for each requirement.",
+      ],
+      tools: [
+        { name: "TypeScript", areas: ["interface", "api"] },
+        { name: "Unit testing", areas: ["interface", "api"] },
+        { name: "Docker", areas: ["cloud"] },
+        { name: "LLM evaluation" },
+        { name: "Code review" },
+        { name: "Security auditing" },
+      ],
     },
     {
       company: "VR Software",
       role: "Full Stack Developer",
       dates: "Feb 2023 – Aug 2023",
+      from: "2023-02",
+      to: "2023-08",
       place: "Limeira - SP - Remote",
-      summary:
-        "Management software for supermarket chains. I built the front end of a new platform in Angular and made search faster in a NestJS service. I also raised test coverage by about 40% on one of its critical paths.",
+      summary: "Management software for supermarket chains across Brazil.",
+      highlights: [
+        "Built the front end of a new management platform in Angular 15, on a microservices architecture.",
+        "Rewrote queries and search logic in the NestJS product-management service, cutting response times on its high-traffic endpoints.",
+        "Raised automated test coverage by about 40% on a critical path of that service.",
+      ],
+      tools: [
+        { name: "TypeScript", areas: ["interface", "api"] },
+        { name: "Angular", areas: ["interface"] },
+        { name: "Node.js", areas: ["api"] },
+        { name: "NestJS", areas: ["api"] },
+        { name: "Microservices", areas: ["api"] },
+        { name: "Unit testing", areas: ["api"] },
+        { name: "Docker", areas: ["cloud"] },
+        { name: "CI/CD", areas: ["cloud"] },
+      ],
     },
     {
       company: "Tivic",
       role: "Software Developer",
       dates: "Oct 2021 – Feb 2023",
+      from: "2021-10",
+      to: "2023-02",
       place: "Vitória da Conquista - BA - Hybrid",
       summary:
-        "Urban mobility platform used daily by operators in five Brazilian states. I worked on the Java back end and the Angular front end, and improved route-execution performance by 20–25%. Promoted from junior to mid-level after 9 months.",
+        "Urban mobility platform used daily by operators in five Brazilian states. Promoted from junior to mid-level after 9 months.",
+      highlights: [
+        "Refactored Java back-end code and SQL queries, improving route-execution performance by 20–25%.",
+        "Prepared the back end for the migration to Spring Boot, reducing technical debt.",
+        "Modernized Angular 8 components ahead of the upgrade to Angular 12.",
+        "Reviewed code for the team in a Scrum environment.",
+      ],
+      tools: [
+        { name: "TypeScript", areas: ["interface"] },
+        { name: "Angular", areas: ["interface"] },
+        { name: "Java", areas: ["api"] },
+        { name: "Design patterns", areas: ["api"] },
+        { name: "SQL", areas: ["data"] },
+        { name: "Docker", areas: ["cloud"] },
+        { name: "Code review" },
+      ],
     },
   ] satisfies Job[],
-  earlier: "Earlier: software development internships, Mar 2021 – Sep 2021.",
-  education: "Education: Bachelor's degree in Computer Engineering, FAINOR, 2022.",
+  background: [
+    {
+      title: "Internships, 2021",
+      lines: [
+        "Prefeitura de Vitória da Conquista: added features to the city's internal HR system and helped build a Node.js bot that automated pandemic data entry.",
+        "Mind House: built a Node.js API that sends transactional emails to customers of a delivery app.",
+      ],
+    },
+    { title: "Education", lines: ["Bachelor's degree in Computer Engineering, FAINOR, 2022."] },
+    { title: "Spoken languages", lines: ["Portuguese (native) and English (B2, upper intermediate)."] },
+  ],
 };
 
 export const openSource = {
@@ -146,6 +237,17 @@ export const openSource = {
       },
     },
   ] satisfies Project[],
+};
+
+export const pullRequestDemo = {
+  hint: "Try it: press a pull request to change its CI state, and watch the dot in the bar.",
+  note: "Simplified version with sample data.",
+  pullRequests: [
+    { repository: "web-app", number: 128, title: "add sign in with GitHub", state: "running" },
+    { repository: "api", number: 342, title: "prevent duplicate charges on retry", state: "passed" },
+    { repository: "web-app", number: 131, title: "show weekly usage chart", state: "passed" },
+    { repository: "design-system", number: 57, title: "migrate to CSS variables", state: "passed" },
+  ] satisfies PullRequest[],
 };
 
 export const about = {
