@@ -49,8 +49,8 @@ const ogHtml = `<!doctype html><html><head><style>
 const appleHtml = `<!doctype html><html><head><style>
   ${tokens}
   * { margin: 0; }
-  body { width: 180px; height: 180px; display: grid; place-items: center; background: var(--bg); }
-</style></head><body><img src="data:image/svg+xml;base64,${favicon.toString("base64")}" width="150" height="150" alt=""></body></html>`;
+  body { width: 180px; height: 180px; display: grid; place-items: center; background: var(--accent-fill); }
+</style></head><body><img src="data:image/svg+xml;base64,${favicon.toString("base64")}" width="180" height="180" alt=""></body></html>`;
 
 const browser = await chromium.launch({ channel: "chrome" });
 
