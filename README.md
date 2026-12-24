@@ -15,7 +15,7 @@ You need Node 22.12 or later and pnpm 11. The end-to-end tests and the image scr
 | `pnpm lint` and `pnpm typecheck` | Run ESLint and the TypeScript compiler. |
 | `pnpm test` | Runs the unit tests (Vitest) for the dial and line math. |
 | `pnpm test:e2e` | Builds, then runs the Playwright smoke tests against `dist/`. |
-| `pnpm brand:images` | Regenerates `public/og-image.png` and `public/apple-touch-icon.png`. |
+| `pnpm brand:images` | Regenerates `public/og-image.png` and `public/apple-touch-icon.png` from the ring component, `tokens.css` and `public/favicon.svg`. |
 
 ## How pre-rendering works
 
@@ -31,7 +31,7 @@ The site has one page, no routing and no data to fetch, so a framework would add
 
 ## Decisions worth knowing
 
-**Security headers.** `public/_headers` sets a Content-Security-Policy that starts from `default-src 'none'` and allows only `'self'` for scripts, styles, fonts and images, with no `unsafe-inline`. The built HTML therefore has no inline script, style tag or style attribute, and nothing loads from another host. Scripts may set styles through the DOM `style` object, which the policy allows. The same file sets `nosniff`, `Referrer-Policy: no-referrer`, a `Permissions-Policy` that turns off unused browser features, and immutable caching for the hashed files in `/assets/`.
+**Security headers.** `public/_headers` sets a Content-Security-Policy that starts from `default-src 'none'` and allows only `'self'` for scripts, styles, connections, fonts and images, with no `unsafe-inline`. The built HTML therefore has no inline script, style tag or style attribute, and nothing loads from another host. Scripts may set styles through the DOM `style` object, which the policy allows. The same file sets `Strict-Transport-Security: max-age=31536000` (one year, without `includeSubDomains` or `preload`), `nosniff`, `Referrer-Policy: no-referrer`, a `Permissions-Policy` that turns off unused browser features, and immutable caching for the hashed files in `/assets/`.
 
 **The tests run with those headers.** `e2e/server.mjs` serves `dist/` and applies the rules of `dist/_headers`, so a policy violation fails the tests.
 
@@ -39,8 +39,11 @@ The site has one page, no routing and no data to fetch, so a framework would add
 
 **Motion rules.**
 - Motion changes `transform` only, and the dial writes it directly to the element without a React render per frame.
+- Clicks and drags settle with a spring. Arrow keys, Home and End place the ring at its final angle at once.
 - With `prefers-reduced-motion`, the dial changes instantly and the section lines do not vibrate.
 - The lines never vibrate on page load or ordinary scrolling.
+- The ring and the stops use `touch-action: pan-y`, so a vertical swipe scrolls the page and a horizontal drag turns the dial. A drag that the browser takes over ends with the dial settled on a stop.
+- The ring never grows taller than the window. When the window is too short or the text too large for the text to fit inside the ring, the text moves under the ring.
 - CSS chooses between "all four areas visible" and "one area at a time" with the `scripting` media feature, so the pre-rendered HTML has the same layout before and after hydration.
 
 ## Deployment

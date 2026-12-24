@@ -25,6 +25,8 @@ test("home page renders with no console error or policy violation", async ({ pag
   const policy = response?.headers()["content-security-policy"] ?? "";
   expect(policy).toContain("script-src 'self'");
   expect(policy).toContain("style-src 'self'");
+  expect(policy).toContain("connect-src 'self'");
+  expect(response?.headers()["strict-transport-security"]).toBe("max-age=31536000");
   expect(policy).not.toContain("unsafe-inline");
 });
 
